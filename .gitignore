@@ -1,0 +1,43 @@
+# Cargo build output. Track Cargo.lock for the application.
+target/
+**/*.rs.bk
+*.profraw
+*.profdata
+/dist/
+
+# Local credentials, signing keys and environment overrides
+.cargo/credentials
+.cargo/credentials.toml
+.env
+.env.*
+!.env.example
+*.key
+*.pfx
+*.p12
+*.pem
+/secrets/
+
+# Local Movelisk data and personal media
+/user-data/
+/library/
+/wallpapers/
+/media/
+/cache/
+/thumbnails/
+/logs/
+*.log
+*.dmp
+*.local.toml
+*.local.json
+
+# Local editor state, temporary files and OS metadata
+/AGENTS.md
+.idea/
+.vs/
+.vscode/
+*.swp
+*.tmp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
