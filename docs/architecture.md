@@ -1,6 +1,6 @@
-# Movelisk architecture proposal
+# Movelisk architecture
 
-**Status - pending review.** Start with one event-driven wallpaper host per
+**[Accepted design](decisions/0002-host-and-mvp.md).** Use one event-driven wallpaper host per
 interactive user session and a separate on-demand library UI. Build only the
 host and a small test driver for the technical prototype. The UI toolkit is
 independent of the wallpaper renderer.
@@ -13,7 +13,7 @@ independent of the wallpaper renderer.
 | One host plus an on-demand UI | Closing the UI releases its process resources. Keep shared devices, state and scheduling in the host. | Requires local messaging. A fatal decoder or host fault can stop all wallpaper sessions. |
 | One player per display or file | Process-level fault containment | Duplicated runtimes, harder synchronization and more complex GPU resource ownership. Measure before adopting. |
 
-**Recommendation - the middle option.** Separate UI and playback lifetimes.
+**Decision - one host plus an on-demand UI.** Separate UI and playback lifetimes.
 Do not start a dedicated player process per monitor by default. If a repeatable
 native decoder crash compromises other displays, evaluate a bounded media worker
 process before release. Process separation alone does not sandbox a decoder.
@@ -36,7 +36,7 @@ Movelisk host (session singleton, tray, control window)
 Arrows describe responsibilities. A separate Rust module does not imply a
 thread, process or crate. No video frames or GPU handles cross the UI boundary.
 
-## Proposed source layout for stage 2
+## Source layout and responsibilities
 
 | Path | Owns |
 | --- | --- |

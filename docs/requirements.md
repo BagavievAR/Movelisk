@@ -1,7 +1,8 @@
 # Movelisk requirements
 
-Stage 1 proposal for review. The [project constraints](decisions/0001-project-constraints.md)
-are agreed. Scope and acceptance scenarios below are proposals, not test results.
+The [stage 1 decision](decisions/0002-host-and-mvp.md) approves this scope
+under the [project constraints](decisions/0001-project-constraints.md).
+The following scenarios define required behavior. Verification is pending.
 
 ## What the first version must prove
 
@@ -15,7 +16,7 @@ account and local files. Start with x64 and extended desktops. A mirrored group
 has one image source. Treat it as one output and explain the limitation.
 No account, network dependency, telemetry, ads or analytics.
 
-## Proposed MVP contract
+## MVP acceptance criteria
 
 | ID | User action or event | Observable result |
 | --- | --- | --- |
@@ -51,7 +52,7 @@ support. Give a local diagnostic for missing media components, invalid streams,
 DRM, unsupported profiles, resource limits or inaccessible paths. Never download
 codecs or upload user files. See [technology choices](technology.md).
 
-## Explicit trade-offs for review
+## Agreed trade-offs
 
 - Keep manual pause, basic per-output coverage detection and the frame cap in the
   MVP. Defer exact coverage by multiple overlapping or translucent windows.

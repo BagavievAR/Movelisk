@@ -23,5 +23,5 @@ including native components and any UI runtime. Review Windows interop for
 resource ownership, thread affinity and error handling. Review build options,
 transitive dependencies, notices and codec terms before packaging.
 
-This decision leaves the process layout, UI toolkit, media engine, renderer,
-storage implementation and MVP boundaries open for separate review.
+The [stage 1 decision](0002-host-and-mvp.md) records the subsequent process
+layout, storage and MVP choices and identifies the remaining experiments.

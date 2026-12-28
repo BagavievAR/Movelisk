@@ -1,18 +1,16 @@
 # Movelisk roadmap
 
-**Current stage - 1. Architecture and planning.** The design is under review.
-No application build exists. Stage 0 established the repository and contribution
-workflow. Dates, performance budgets and a first release number are open.
+**Current stage - 2. Development environment.** The repository and design
+reviews are complete. Dates, performance budgets and a first release number
+remain open.
 
-## Stage 1 review
+## Stage 1 outcome
 
-Start with the [requirements and proposed MVP](docs/requirements.md). Review
-[Windows integration](docs/windows-integration.md), [technology options](docs/technology.md),
+The [approved MVP](docs/requirements.md) defines what to build. The design
+covers [Windows integration](docs/windows-integration.md), [technology options](docs/technology.md),
 [architecture](docs/architecture.md) and [verification](docs/verification.md).
-The [accepted constraints](docs/decisions/0001-project-constraints.md) distinguish
-prior decisions from recommendations.
-
-Before starting stage 2, agree on the following points.
+The [project constraints](docs/decisions/0001-project-constraints.md) and
+[architecture decision](docs/decisions/0002-host-and-mvp.md) establish the following.
 
 - Start with x64, extended displays, local images, animated GIF and silent
   MP4/H.264. Defer audio controls, spanning and broader format support.
@@ -26,18 +24,13 @@ Before starting stage 2, agree on the following points.
 
 ## Milestones and proposed issues
 
-These are candidate issue titles and acceptance conditions. Create them on
-GitHub after scope review. Once filed, track task status in Issues and keep
-only milestone outcomes and links here.
+These are candidate issue titles and acceptance conditions. Once filed, track
+task status in Issues and keep only milestone outcomes and links here.
 
 ### [1. Architecture and Planning](https://github.com/BagavievAR/Movelisk/milestone/1)
 
-| Proposed issue | Completion condition | Labels |
-| --- | --- | --- |
-| Agree on MVP behavior and format boundaries | Review the acceptance table and record scope changes. | documentation, needs discussion |
-| Review Explorer integration and restoration risks | Define stop conditions for unsupported desktops and native image changes. | research, priority: critical |
-| Select the host, media and UI evaluation strategy | Record approved choices and rejected alternatives with reasons. | architecture, licensing |
-| Define the Windows verification matrix | Identify available machines, missing hardware and performance baselines. | testing, performance |
+Design review completed on 2026-12-29. The prototype still needs to demonstrate
+desktop safety, resource use and recovery on real hardware.
 
 ### [2. Development Environment](https://github.com/BagavievAR/Movelisk/milestone/2)
 
