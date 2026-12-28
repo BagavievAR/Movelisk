@@ -1,0 +1,65 @@
+# Movelisk roadmap
+
+**Current stage - 2. Development environment.** The repository and design
+reviews are complete. Dates, performance budgets and a first release number
+remain open.
+
+## Stage 1 outcome
+
+The [approved MVP](docs/requirements.md) defines what to build. The design
+covers [Windows integration](docs/windows-integration.md), [technology options](docs/technology.md),
+[architecture](docs/architecture.md) and [verification](docs/verification.md).
+The [project constraints](docs/decisions/0001-project-constraints.md) and
+[architecture decision](docs/decisions/0002-host-and-mvp.md) establish the following.
+
+- Start with x64, extended displays, local images, animated GIF and silent
+  MP4/H.264. Defer audio controls, spanning and broader format support.
+- Use one wallpaper host and a separate on-demand UI. Start with JSON and
+  revisit SQLite after measuring the catalog workload.
+- Prototype Windows bindings, WIC, Media Foundation and Direct3D 11 first.
+  Use only confirmed desktop layouts. Preserve existing settings on uncertainty.
+- Evaluate iced first for the UI, with alternatives if the same workload
+  exposes accessibility, memory, packaging or maintenance problems. Leave
+  visual design to stage 4. Approve dependencies separately before integration.
+
+## Milestones and proposed issues
+
+These are candidate issue titles and acceptance conditions. Once filed, track
+task status in Issues and keep only milestone outcomes and links here.
+
+### [1. Architecture and Planning](https://github.com/BagavievAR/Movelisk/milestone/1)
+
+Design review completed on 2026-12-29. The prototype still needs to demonstrate
+desktop safety, resource use and recovery on real hardware.
+
+### [2. Development Environment](https://github.com/BagavievAR/Movelisk/milestone/2)
+
+The [build guide](docs/development.md) covers the pinned MSVC toolchain, core
+and host crates, CLI tests and Windows CI. The first lockfile contains only
+workspace members. See [third-party notices](THIRD-PARTY-NOTICES.md) for tools.
+
+Pending validation on GitHub - run the workflow on a pull request before
+requiring it on main. The technical prototype needs separate stage approval.
+
+### [3. Technical Prototype](https://github.com/BagavievAR/Movelisk/milestone/3)
+
+| Proposed issue | Completion condition | Labels |
+| --- | --- | --- |
+| Map active displays and reconcile hot-plug events | Complete trial A including a changed primary display and cloned output. | research, testing |
+| Validate desktop placement and static restoration | Pass trials B and C with no input disruption or unintended system changes. | research, priority: critical |
+| Measure H.264 playback, looping and fallback | Complete trial D with decoder evidence and a missing-component case. | performance, testing |
+| Validate independent GIF and video sessions | Complete trial E including overlapping pause reasons. | testing, priority: high |
+| Recover from Explorer restart and device loss | Pass trial F or document unsupported configurations and stop the affected path. | testing, priority: critical |
+| Establish resource budgets from prototype measurements | Run trial G and publish comparable measurements and known limits. | performance, testing |
+
+## Later stages
+
+| Stage | Exit condition |
+| --- | --- |
+| 4. UI and UX Design | Approve the library, monitor picker and settings flows after the technical prototype passes. |
+| 5. MVP | Verify all approved requirements, including offline use and per-display recovery. |
+| 6. Performance and Stability | Review compatibility, fault handling and profiling against measured budgets. |
+| 7. First Public Release | Audit licenses, installer and portable packages. Verify installation, update, rollback and release documentation. |
+
+Keep changes small. Obtain approval before each new stage. Publish releases
+using Semantic Versioning once the supported behavior is defined.
