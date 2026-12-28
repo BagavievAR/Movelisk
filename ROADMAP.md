@@ -34,12 +34,12 @@ desktop safety, resource use and recovery on real hardware.
 
 ### [2. Development Environment](https://github.com/BagavievAR/Movelisk/milestone/2)
 
-| Proposed issue | Completion condition | Labels |
-| --- | --- | --- |
-| Verify the stable Rust MSVC toolchain and Windows SDK | Document a reproducible Windows build from a clean checkout. | documentation, dependencies |
-| Create the core and host workspace | Build and test a minimal workspace with the first reviewed lockfile. | architecture, testing |
-| Audit the first dependency graph | Record versions, features, transitive licenses and required notices before adoption. | dependencies, licensing |
-| Run formatting, Clippy, tests and builds on Windows | Verify CI against a pull request before making checks mandatory. | ci-cd, testing |
+The [build guide](docs/development.md) covers the pinned MSVC toolchain, core
+and host crates, CLI tests and Windows CI. The first lockfile contains only
+workspace members. See [third-party notices](THIRD-PARTY-NOTICES.md) for tools.
+
+Pending validation on GitHub - run the workflow on a pull request before
+requiring it on main. The technical prototype needs separate stage approval.
 
 ### [3. Technical Prototype](https://github.com/BagavievAR/Movelisk/milestone/3)
 

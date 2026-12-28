@@ -4,8 +4,12 @@ Movelisk is a free, open-source wallpaper manager planned for Windows 10 and 11.
 The goal is to let you choose a different wallpaper for each monitor while
 keeping resource use and power consumption low.
 
-**Status - Stage 2, development environment.** The architecture and MVP scope
-are agreed. No wallpaper application is available yet. Performance is unmeasured.
+**Status - Stage 2, development environment.** The Rust workspace builds a
+command-line host for development. It cannot apply wallpapers yet. Performance
+has not been measured.
+
+See the [Windows build guide](docs/development.md) to compile the host, run the
+tests and check the development version.
 
 ## Planned features
 
@@ -19,7 +23,7 @@ Movelisk is intended to work offline without accounts, ads or telemetry.
 
 ## Engineering goals
 
-Movelisk will use stable Rust and Cargo. Static wallpapers should require almost
+Movelisk uses stable Rust and Cargo. Static wallpapers should require almost
 no background work. Paused animations should stop decoding and drawing frames.
 We will measure resource use on Windows before setting performance targets.
 
