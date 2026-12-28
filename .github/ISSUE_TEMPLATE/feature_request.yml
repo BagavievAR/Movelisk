@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest a new feature or an improvement to Movelisk.
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing requests first. If one already covers your idea, add your
+        use case there. Keep private information out of public examples.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case
+      description: What are you trying to do, and what gets in the way?
+      placeholder: I use two monitors with different resolutions and often switch between layouts.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the steps you would take and what the result should look like.
+      placeholder: I would like to save a wallpaper layout and restore it from the tray menu.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or workarounds
+      description: What have you tried, and where does it fall short?

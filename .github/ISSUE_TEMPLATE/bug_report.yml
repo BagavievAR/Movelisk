@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a problem you encountered in Movelisk.
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. This report will be public.
+        Remove personal information, file paths and secrets from logs and screenshots.
+  - type: input
+    id: version
+    attributes:
+      label: Movelisk version or commit
+      description: For a local build, provide the commit hash if known.
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build
+      description: Press Win + R, enter winver and copy only the version and OS build.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps in order. If the problem is intermittent, say how often it happens.
+      placeholder: |
+        1. Connect a second monitor.
+        2. Select the second display.
+        3. Apply an MP4 wallpaper.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include any relevant error message.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Display and media details
+      description: |
+        For display or playback problems, include the GPU, monitor count, affected
+        display, resolution, scaling, refresh rate and media format or codec if known.
+        You can also include resource measurements if relevant.
